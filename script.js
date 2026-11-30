@@ -1,4 +1,3 @@
-
 const answers = {
   en: {
     empty: "Please type a question first.",
@@ -58,18 +57,110 @@ const answers = {
 };
 
 let lang = "en";
-
+let hasAnswer = false;
 const $ = id => document.getElementById(id);
 
-function setLang(value) {
-  lang = value;
-  document.documentElement.lang = value;
-  $("answer").textContent = "";
-  $("status").textContent = "";
+// ---------- Emergency answers (added) ----------
+answers.en.emergency = "This may be an emergency. Call 112 right away (108 for an ambulance in many states) or go to the nearest hospital. If you are having thoughts of harming yourself, please tell someone you trust and call 112 or Tele-MANAS at 14416 now. This website cannot give medical advice.";
+answers.te.emergency = "ఇది అత్యవసర పరిస్థితి కావచ్చు. వెంటనే 112కు కాల్ చేయండి (చాలా రాష్ట్రాల్లో అంబులెన్స్ కోసం 108) లేదా దగ్గరలోని ఆసుపత్రికి వెళ్లండి. మిమ్మల్ని మీరు హాని చేసుకోవాలనే ఆలోచనలు ఉంటే, మీరు నమ్మే వ్యక్తికి చెప్పండి మరియు వెంటనే 112 లేదా టెలి-మానస్ 14416కు కాల్ చేయండి. ఈ వెబ్‌సైట్ వైద్య సలహా ఇవ్వలేదు.";
+
+// ---------- Page text in both languages ----------
+const ui = {
+  en: {
+    heading: "How can we help you today?",
+    intro: "Find healthcare services and understand your next steps.",
+    placeholder: "Type your question here...",
+    ask: "Get guidance",
+    voice: "🎙 Speak",
+    listen: "🔊 Listen to Answer",
+    status: "Voice input depends on browser support and microphone permission.",
+    answerDefault: "Your guidance will appear here.",
+    services: "Explore services",
+    learn: "Learn more",
+    cards: [
+      ["🏥 Finding healthcare", "Learn how to locate hospitals and clinics using trusted directories."],
+      ["📅 Appointments", "Prepare questions before contacting a healthcare facility."],
+      ["❤️ Health information", "Find reliable public-health information and know when to ask a professional."],
+      ["🌐 Language support", "Switch between English and Telugu."]
+    ],
+    safety: "<b>Safety notice:</b> This is an educational prototype. It does not diagnose, prescribe, book appointments, or replace a qualified healthcare professional. For emergencies, contact local emergency services (in India: <b>112</b> for emergencies, <b>108</b> for an ambulance in many states).",
+    noVoice: "Voice recognition is not supported in this browser. Please type instead.",
+    listening: "Listening…",
+    captured: "Your question has been captured. Press Get guidance.",
+    micDenied: "Microphone permission was denied. Allow it in your browser settings or type instead.",
+    voiceFailed: "Voice input failed. Please type your question.",
+    noSpeech: "I did not hear anything. Please try again.",
+    noAnswer: "Please ask a question first.",
+    noTts: "Your browser does not support text-to-speech.",
+    noTeVoice: "A Telugu voice is not available on this device."
+  },
+  te: {
+    heading: "ఈరోజు మేము మీకు ఎలా సహాయం చేయగలం?",
+    intro: "ఆరోగ్య సేవలను కనుగొనండి మరియు తదుపరి దశలను అర్థం చేసుకోండి.",
+    placeholder: "మీ ప్రశ్నను ఇక్కడ టైప్ చేయండి...",
+    ask: "మార్గదర్శకం పొందండి",
+    voice: "🎙 మాట్లాడండి",
+    listen: "🔊 సమాధానం వినండి",
+    status: "వాయిస్ ఇన్‌పుట్ బ్రౌజర్ సపోర్ట్ మరియు మైక్రోఫోన్ అనుమతిపై ఆధారపడి ఉంటుంది.",
+    answerDefault: "మీ మార్గదర్శకం ఇక్కడ కనిపిస్తుంది.",
+    services: "సేవలను అన్వేషించండి",
+    learn: "మరింత తెలుసుకోండి",
+    cards: [
+      ["🏥 ఆరోగ్య సేవలను కనుగొనడం", "నమ్మకమైన డైరెక్టరీలను ఉపయోగించి ఆసుపత్రులు, క్లినిక్‌లను ఎలా కనుగొనాలో తెలుసుకోండి."],
+      ["📅 అపాయింట్‌మెంట్లు", "ఆరోగ్య కేంద్రాన్ని సంప్రదించే ముందు అడగాల్సిన ప్రశ్నలను సిద్ధం చేసుకోండి."],
+      ["❤️ ఆరోగ్య సమాచారం", "నమ్మదగిన ప్రజారోగ్య సమాచారాన్ని కనుగొనండి మరియు ఎప్పుడు వైద్య నిపుణుడిని అడగాలో తెలుసుకోండి."],
+      ["🌐 భాషా మద్దతు", "ఇంగ్లీష్ మరియు తెలుగు మధ్య మారండి."]
+    ],
+    safety: "<b>భద్రతా సూచన:</b> ఇది విద్యా ప్రయోజనాల కోసం రూపొందించిన నమూనా మాత్రమే. ఇది వ్యాధులను నిర్ధారించదు, మందులను సూచించదు, అపాయింట్‌మెంట్లు బుక్ చేయదు, అర్హత కలిగిన వైద్య నిపుణులకు ప్రత్యామ్నాయం కాదు. అత్యవసర పరిస్థితుల్లో <b>112</b>కు కాల్ చేయండి (అంబులెన్స్ కోసం చాలా రాష్ట్రాల్లో <b>108</b>).",
+    noVoice: "ఈ బ్రౌజర్‌లో వాయిస్ గుర్తింపు పని చేయదు. దయచేసి టైప్ చేయండి.",
+    listening: "వింటున్నాం…",
+    captured: "మీ ప్రశ్న నమోదు చేయబడింది. ఇప్పుడు 'మార్గదర్శకం పొందండి' నొక్కండి.",
+    micDenied: "మైక్రోఫోన్ అనుమతి లభించలేదు. బ్రౌజర్ సెట్టింగ్స్‌లో అనుమతించండి లేదా టైప్ చేయండి.",
+    voiceFailed: "వాయిస్ ఇన్‌పుట్ విఫలమైంది. దయచేసి మీ ప్రశ్నను టైప్ చేయండి.",
+    noSpeech: "ఏమీ వినిపించలేదు. మళ్లీ ప్రయత్నించండి.",
+    noAnswer: "ముందుగా ఒక ప్రశ్న అడగండి.",
+    noTts: "మీ బ్రౌజర్ టెక్స్ట్-టు-స్పీచ్‌కు మద్దతు ఇవ్వదు.",
+    noTeVoice: "ఈ పరికరంలో తెలుగు వాయిస్ అందుబాటులో లేదు."
+  }
+};
+
+function applyLanguage() {
+  const t = ui[lang];
+  document.documentElement.lang = lang;
+  $("heading").textContent = t.heading;
+  $("intro").textContent = t.intro;
+  $("question").placeholder = t.placeholder;
+  $("ask").textContent = t.ask;
+  $("voice").textContent = t.voice;
+  $("listenAnswer").textContent = t.listen;
+  $("status").textContent = t.status;
+  $("answer").textContent = t.answerDefault;
+  hasAnswer = false;
+
+  const servicesTitle = document.querySelector("main > h2");
+  if (servicesTitle) servicesTitle.textContent = t.services;
+
+  document.querySelectorAll(".cards article").forEach((card, i) => {
+    if (!t.cards[i]) return;
+    card.querySelector("h3").textContent = t.cards[i][0];
+    card.querySelector("p").textContent = t.cards[i][1];
+    card.querySelector("button").textContent = t.learn;
+  });
+
+  const safety = document.querySelector("aside");
+  if (safety) safety.innerHTML = t.safety;
+}
+
+function showAnswer(text) {
+  $("answer").textContent = text;
+  hasAnswer = true;
 }
 
 function getTopic(question) {
   const q = question.toLowerCase();
+
+  // Emergencies first
+  if (/chest pain|heart attack|stroke|can.?t breathe|cannot breathe|trouble breathing|difficulty breathing|unconscious|severe bleeding|snake|poison|overdose|suicide|suicidal|kill myself|self.?harm|ఛాతీ నొప్పి|ఛాతి నొప్పి|ఊపిరి ఆడ|స్పృహ|పాము|విషం|ఆత్మహత్య/.test(q)) return "emergency";
 
   if (/hospital|clinic|ఆసుపత్రి|హాస్పిటల్|క్లినిక్/.test(q)) return "hospital";
   if (/appointment|booking|book|అపాయింట్|బుకింగ్/.test(q)) return "appointment";
@@ -100,129 +191,127 @@ function getTopic(question) {
   return "health";
 }
 
-// Language selector
+// ---------- Language selector ----------
 $("language").addEventListener("change", event => {
-  setLang(event.target.value);
+  lang = event.target.value;
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  applyLanguage();
 });
 
-// Topic buttons
+// ---------- Topic buttons ----------
 document.querySelectorAll("[data-topic]").forEach(button => {
   button.addEventListener("click", () => {
     const topic = button.dataset.topic;
-    $("answer").textContent =
-      answers[lang][topic] || answers[lang].health;
+    showAnswer(answers[lang][topic] || answers[lang].health);
   });
 });
 
-// Get guidance button
+// ---------- Get guidance ----------
 $("ask").addEventListener("click", () => {
   const question = $("question").value.trim();
 
   if (!question) {
     $("answer").textContent = answers[lang].empty;
+    hasAnswer = false;
     return;
   }
 
   const topic = getTopic(question);
-  $("answer").textContent = answers[lang][topic];
+  showAnswer(answers[lang][topic] || answers[lang].health);
 });
 
-// Voice input button
+// ---------- Voice input ----------
+let recognition = null;
+
 $("voice").addEventListener("click", () => {
-  const SpeechRecognition =
-    window.SpeechRecognition ||
-    window.webkitSpeechRecognition;
+  const t = ui[lang];
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
   if (!SpeechRecognition) {
-    $("status").textContent =
-      "Voice recognition is not supported in this browser. Please type instead.";
+    $("status").textContent = t.noVoice;
     return;
   }
 
-  const recognition = new SpeechRecognition();
+  if (recognition) {
+    try { recognition.abort(); } catch (e) {}
+  }
 
+  recognition = new SpeechRecognition();
   recognition.lang = lang === "te" ? "te-IN" : "en-IN";
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
 
-  $("status").textContent =
-    lang === "te" ? "వింటున్నాం…" : "Listening…";
+  $("status").textContent = t.listening;
 
   recognition.onresult = event => {
-    $("question").value =
-      event.results[0][0].transcript;
-
-    $("status").textContent =
-      lang === "te"
-        ? "మీ ప్రశ్న నమోదు చేయబడింది. ఇప్పుడు Get guidance నొక్కండి."
-        : "Your question has been captured. Press Get guidance.";
+    $("question").value = event.results[0][0].transcript;
+    $("status").textContent = t.captured;
   };
 
-  recognition.onerror = () => {
-    $("status").textContent =
-      "Voice input failed. Please type your question.";
+  recognition.onerror = event => {
+    const denied = event.error === "not-allowed" || event.error === "service-not-allowed";
+    $("status").textContent = denied ? t.micDenied : t.voiceFailed;
   };
 
-  recognition.start();
+  recognition.onend = () => {
+    if ($("status").textContent === t.listening) {
+      $("status").textContent = t.noSpeech;
+    }
+  };
+
+  try {
+    recognition.start();
+  } catch (err) {
+    $("status").textContent = t.voiceFailed;
+  }
 });
-// ENGLISH AND TELUGU TEXT-TO-SPEECH
 
-const listenButton = document.getElementById("listenAnswer");
+// ---------- Listen to answer (text-to-speech) ----------
+$("listenAnswer").addEventListener("click", () => {
+  const t = ui[lang];
+  const text = $("answer").innerText.trim();
 
-if (listenButton) {
-    listenButton.addEventListener("click", function () {
+  if (!hasAnswer || !text) {
+    $("status").textContent = t.noAnswer;
+    return;
+  }
 
-        const answer = document.getElementById("answer").innerText;
-        const language = document.getElementById("language").value;
+  if (!("speechSynthesis" in window)) {
+    $("status").textContent = t.noTts;
+    return;
+  }
 
-        if (!answer.trim()) {
-            alert("Please ask a question first!");
-            return;
-        }
+  const isTelugu = lang === "te";
 
-        if (!("speechSynthesis" in window)) {
-            alert("Your browser does not support text-to-speech.");
-            return;
-        }
+  const speak = () => {
+    const voices = window.speechSynthesis.getVoices();
+    const prefix = isTelugu ? "te" : "en";
+    const voice =
+      voices.find(v => v.lang.toLowerCase().replace("_", "-") === (isTelugu ? "te-in" : "en-in")) ||
+      voices.find(v => v.lang.toLowerCase().startsWith(prefix));
 
-        const isTelugu =
-            language.toLowerCase().includes("te") ||
-            language.includes("తెలుగు");
+    if (isTelugu && !voice) {
+      $("status").textContent = t.noTeVoice;
+      return;
+    }
 
-        const speech = new SpeechSynthesisUtterance(answer);
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = isTelugu ? "te-IN" : "en-IN";
+    if (voice) utterance.voice = voice;
+    utterance.rate = 0.9;
+    utterance.pitch = 1;
 
-        speech.lang = isTelugu ? "te-IN" : "en-IN";
-        speech.rate = 0.9;
-        speech.pitch = 1;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(utterance);
+  };
 
-        function speakAnswer() {
-            const voices = window.speechSynthesis.getVoices();
+  if (window.speechSynthesis.getVoices().length > 0) {
+    speak();
+  } else {
+    window.speechSynthesis.addEventListener("voiceschanged", speak, { once: true });
+  }
+});
 
-            const selectedVoice = voices.find(voice =>
-                voice.lang.toLowerCase().startsWith(isTelugu ? "te" : "en")
-            );
-
-            if (isTelugu && !selectedVoice) {
-                alert("Telugu voice is not available in your browser.");
-                return;
-            }
-
-            if (selectedVoice) {
-                speech.voice = selectedVoice;
-            }
-
-            window.speechSynthesis.cancel();
-            window.speechSynthesis.speak(speech);
-        }
-
-        const voices = window.speechSynthesis.getVoices();
-
-        if (voices.length > 0) {
-            speakAnswer();
-        } else {
-            window.speechSynthesis.addEventListener(
-                "voiceschanged",
-                speakAnswer,
-                { once: true }
-            );
-        }
-    });
-                                  }
+// ---------- Start ----------
+lang = $("language").value;
+applyLanguage();
