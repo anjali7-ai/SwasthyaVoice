@@ -124,6 +124,140 @@ const ui = {
   }
 };
 
+
+ui.en.less = "Show less";
+ui.te.less = "తక్కువ చూపించు";
+
+// ---------- Detailed content for the "Explore services" cards ----------
+const details = {
+  en: {
+    hospital: {
+      title: "How to find a hospital or clinic",
+      points: [
+        "Use a trusted map app or your state government's official health website to search near you.",
+        "Check the address, opening hours and available services before you travel.",
+        "Call ahead if you can, and ask whether you need to bring any documents.",
+        "In an emergency, do not search. Call 112 right away (108 for an ambulance in many states)."
+      ],
+      note: "This demo does not show live hospital listings."
+    },
+    appointment: {
+      title: "How to prepare for an appointment",
+      points: [
+        "Phone the clinic or ask at the reception desk how appointments are booked.",
+        "Ask about available timings, which days the doctor is present, and the fees.",
+        "Write down your symptoms and when they started before you go.",
+        "Carry an ID, past reports or prescriptions, and a list of medicines you take."
+      ],
+      note: "This website cannot book appointments."
+    },
+    health: {
+      title: "How to find reliable health information",
+      points: [
+        "Prefer official sources such as government health departments and recognised hospitals.",
+        "Be careful with health tips from social media or forwarded messages. Check with a professional first.",
+        "Government telemedicine services such as eSanjeevani may let you consult a doctor online.",
+        "See a healthcare professional if symptoms are severe, getting worse, or last a long time."
+      ],
+      note: "This website gives general information and cannot diagnose."
+    },
+    language: {
+      title: "How to change the language",
+      points: [
+        "Use the language menu at the top of the page to choose English or తెలుగు.",
+        "The whole page changes, including buttons, cards and the safety notice.",
+        "You can speak or type your question in the selected language.",
+        "Listen to Answer reads in the selected language. A Telugu voice depends on your device."
+      ],
+      note: "This prototype supports English and Telugu only."
+    }
+  },
+  te: {
+    hospital: {
+      title: "ఆసుపత్రి లేదా క్లినిక్‌ను ఎలా కనుగొనాలి",
+      points: [
+        "మీ దగ్గరలో వెతకడానికి నమ్మకమైన మ్యాప్ యాప్ లేదా మీ రాష్ట్ర ప్రభుత్వ అధికారిక ఆరోగ్య వెబ్‌సైట్‌ను ఉపయోగించండి.",
+        "వెళ్లే ముందు చిరునామా, పని వేళలు మరియు అందుబాటులో ఉన్న సేవలను నిర్ధారించుకోండి.",
+        "వీలైతే ముందే ఫోన్ చేసి, ఏవైనా పత్రాలు తీసుకురావాలా అని అడగండి.",
+        "అత్యవసర పరిస్థితిలో వెతుకుతూ కూర్చోకండి. వెంటనే 112కు కాల్ చేయండి (చాలా రాష్ట్రాల్లో అంబులెన్స్ కోసం 108)."
+      ],
+      note: "ఈ నమూనాలో ప్రత్యక్ష ఆసుపత్రుల జాబితా లేదు."
+    },
+    appointment: {
+      title: "అపాయింట్‌మెంట్ కోసం ఎలా సిద్ధమవ్వాలి",
+      points: [
+        "అపాయింట్‌మెంట్ ఎలా బుక్ చేయాలో తెలుసుకోవడానికి క్లినిక్‌కు ఫోన్ చేయండి లేదా రిసెప్షన్‌లో అడగండి.",
+        "అందుబాటులో ఉన్న సమయాలు, వైద్యుడు ఉండే రోజులు మరియు ఫీజుల గురించి అడగండి.",
+        "మీ లక్షణాలు మరియు అవి ఎప్పుడు మొదలయ్యాయో వెళ్లే ముందు రాసుకోండి.",
+        "గుర్తింపు కార్డు, పాత రిపోర్టులు లేదా ప్రిస్క్రిప్షన్లు, మీరు వాడే మందుల జాబితా తీసుకెళ్లండి."
+      ],
+      note: "ఈ వెబ్‌సైట్ అపాయింట్‌మెంట్లు బుక్ చేయదు."
+    },
+    health: {
+      title: "నమ్మదగిన ఆరోగ్య సమాచారం ఎలా కనుగొనాలి",
+      points: [
+        "ప్రభుత్వ ఆరోగ్య శాఖలు మరియు గుర్తింపు పొందిన ఆసుపత్రుల వంటి అధికారిక వనరులను ఎంచుకోండి.",
+        "సోషల్ మీడియా లేదా ఫార్వర్డ్ చేసిన సందేశాల్లోని ఆరోగ్య సలహాలను నమ్మే ముందు వైద్య నిపుణుడిని అడగండి.",
+        "ఈసంజీవని వంటి ప్రభుత్వ టెలిమెడిసిన్ సేవల ద్వారా ఆన్‌లైన్‌లో వైద్యుడిని సంప్రదించే అవకాశం ఉండవచ్చు.",
+        "లక్షణాలు తీవ్రంగా ఉన్నా, పెరుగుతున్నా లేదా చాలా కాలం కొనసాగినా వైద్య నిపుణుడిని కలవండి."
+      ],
+      note: "ఈ వెబ్‌సైట్ సాధారణ సమాచారం మాత్రమే ఇస్తుంది, వ్యాధులను నిర్ధారించదు."
+    },
+    language: {
+      title: "భాషను ఎలా మార్చాలి",
+      points: [
+        "పేజీ పైన ఉన్న భాషా మెనూ ద్వారా English లేదా తెలుగును ఎంచుకోండి.",
+        "బటన్లు, కార్డులు మరియు భద్రతా సూచనతో సహా మొత్తం పేజీ మారుతుంది.",
+        "ఎంచుకున్న భాషలో మీ ప్రశ్నను మాట్లాడవచ్చు లేదా టైప్ చేయవచ్చు.",
+        "'సమాధానం వినండి' ఎంచుకున్న భాషలో చదువుతుంది. తెలుగు వాయిస్ మీ పరికరంపై ఆధారపడి ఉంటుంది."
+      ],
+      note: "ఈ నమూనాలో ఇంగ్లీష్ మరియు తెలుగు మాత్రమే ఉన్నాయి."
+    }
+  }
+};
+
+function toggleDetails(button) {
+  const card = button.closest("article");
+  const t = ui[lang];
+  const existing = card.querySelector(".topic-details");
+
+  if (existing) {
+    existing.remove();
+    button.textContent = t.learn;
+    button.setAttribute("aria-expanded", "false");
+    return;
+  }
+
+  const info = (details[lang] || {})[button.dataset.topic];
+  if (!info) return;
+
+  const box = document.createElement("div");
+  box.className = "topic-details";
+  box.style.cssText = "margin-top:12px;padding:12px 14px;border-radius:10px;background:rgba(37,99,235,0.08);text-align:left;font-size:0.95em;line-height:1.5;";
+
+  const title = document.createElement("strong");
+  title.textContent = info.title;
+  box.appendChild(title);
+
+  const list = document.createElement("ol");
+  list.style.cssText = "margin:8px 0 8px 18px;padding:0;";
+  info.points.forEach(point => {
+    const li = document.createElement("li");
+    li.style.marginBottom = "6px";
+    li.textContent = point;
+    list.appendChild(li);
+  });
+  box.appendChild(list);
+
+  const note = document.createElement("em");
+  note.textContent = info.note;
+  box.appendChild(note);
+
+  card.appendChild(box);
+  button.textContent = t.less;
+  button.setAttribute("aria-expanded", "true");
+}
+
 function applyLanguage() {
   const t = ui[lang];
   document.documentElement.lang = lang;
@@ -144,7 +278,11 @@ function applyLanguage() {
     if (!t.cards[i]) return;
     card.querySelector("h3").textContent = t.cards[i][0];
     card.querySelector("p").textContent = t.cards[i][1];
-    card.querySelector("button").textContent = t.learn;
+    const cardButton = card.querySelector("button");
+    cardButton.textContent = t.learn;
+    cardButton.setAttribute("aria-expanded", "false");
+    const open = card.querySelector(".topic-details");
+    if (open) open.remove();
   });
 
   const safety = document.querySelector("aside");
@@ -173,145 +311,4 @@ function getTopic(question) {
   if (/exercise|fitness|walking|వ్యాయామం|నడక/.test(q)) return "exercise";
   if (/sleep|నిద్ర/.test(q)) return "sleep";
   if (/dental|teeth|tooth|పళ్లు|దంతాలు/.test(q)) return "dental";
-  if (/handwash|hand washing|wash hands|చేతులు కడుక్కోవడం/.test(q)) return "handwashing";
-  if (/vaccine|vaccination|immunization|టీకా|టీకాలు/.test(q)) return "vaccination";
-  if (/first aid|injury|emergency|ప్రథమ చికిత్స|గాయం/.test(q)) return "firstaid";
-  if (/mental health|stress|anxiety|మానసిక ఆరోగ్యం/.test(q)) return "mental";
-
-  if (/acne|pimple|pimples|blackhead|whitehead|మొటిమలు|మొటిమ/.test(q)) return "acne";
-  if (/eczema|ఎగ్జిమా/.test(q)) return "eczema";
-  if (/ringworm|fungal infection|తామర/.test(q)) return "ringworm";
-  if (/psoriasis|సోరియాసిస్/.test(q)) return "psoriasis";
-  if (/scabies|గజ్జి/.test(q)) return "scabies";
-  if (/contact dermatitis|dermatitis|సంపర్క చర్మశోథం/.test(q)) return "dermatitis";
-  if (/skin|rash|itchy skin|dry skin|చర్మం|దద్దుర్లు|దురద/.test(q)) return "skin";
-
-  if (/language|telugu|english|భాష|తెలుగు/.test(q)) return "language";
-
-  return "health";
-}
-
-// ---------- Language selector ----------
-$("language").addEventListener("change", event => {
-  lang = event.target.value;
-  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-  applyLanguage();
-});
-
-// ---------- Topic buttons ----------
-document.querySelectorAll("[data-topic]").forEach(button => {
-  button.addEventListener("click", () => {
-    const topic = button.dataset.topic;
-    showAnswer(answers[lang][topic] || answers[lang].health);
-  });
-});
-
-// ---------- Get guidance ----------
-$("ask").addEventListener("click", () => {
-  const question = $("question").value.trim();
-
-  if (!question) {
-    $("answer").textContent = answers[lang].empty;
-    hasAnswer = false;
-    return;
-  }
-
-  const topic = getTopic(question);
-  showAnswer(answers[lang][topic] || answers[lang].health);
-});
-
-// ---------- Voice input ----------
-let recognition = null;
-
-$("voice").addEventListener("click", () => {
-  const t = ui[lang];
-  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-
-  if (!SpeechRecognition) {
-    $("status").textContent = t.noVoice;
-    return;
-  }
-
-  if (recognition) {
-    try { recognition.abort(); } catch (e) {}
-  }
-
-  recognition = new SpeechRecognition();
-  recognition.lang = lang === "te" ? "te-IN" : "en-IN";
-  recognition.interimResults = false;
-  recognition.maxAlternatives = 1;
-
-  $("status").textContent = t.listening;
-
-  recognition.onresult = event => {
-    $("question").value = event.results[0][0].transcript;
-    $("status").textContent = t.captured;
-  };
-
-  recognition.onerror = event => {
-    const denied = event.error === "not-allowed" || event.error === "service-not-allowed";
-    $("status").textContent = denied ? t.micDenied : t.voiceFailed;
-  };
-
-  recognition.onend = () => {
-    if ($("status").textContent === t.listening) {
-      $("status").textContent = t.noSpeech;
-    }
-  };
-
-  try {
-    recognition.start();
-  } catch (err) {
-    $("status").textContent = t.voiceFailed;
-  }
-});
-
-// ---------- Listen to answer (text-to-speech) ----------
-$("listenAnswer").addEventListener("click", () => {
-  const t = ui[lang];
-  const text = $("answer").innerText.trim();
-
-  if (!hasAnswer || !text) {
-    $("status").textContent = t.noAnswer;
-    return;
-  }
-
-  if (!("speechSynthesis" in window)) {
-    $("status").textContent = t.noTts;
-    return;
-  }
-
-  const isTelugu = lang === "te";
-
-  const speak = () => {
-    const voices = window.speechSynthesis.getVoices();
-    const prefix = isTelugu ? "te" : "en";
-    const voice =
-      voices.find(v => v.lang.toLowerCase().replace("_", "-") === (isTelugu ? "te-in" : "en-in")) ||
-      voices.find(v => v.lang.toLowerCase().startsWith(prefix));
-
-    if (isTelugu && !voice) {
-      $("status").textContent = t.noTeVoice;
-      return;
-    }
-
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = isTelugu ? "te-IN" : "en-IN";
-    if (voice) utterance.voice = voice;
-    utterance.rate = 0.9;
-    utterance.pitch = 1;
-
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(utterance);
-  };
-
-  if (window.speechSynthesis.getVoices().length > 0) {
-    speak();
-  } else {
-    window.speechSynthesis.addEventListener("voiceschanged", speak, { once: true });
-  }
-});
-
-// ---------- Start ----------
-lang = $("language").value;
-applyLanguage();
+  if (/handwash|hand washing|wash hands|చేతులు కడుక్కోవడం/.tes
