@@ -5,7 +5,8 @@ Healthcare access through your voice — an independent student project prototyp
 Download this repository and open `index.html` in a modern browser. No build tools or dependencies are required.
 
 ## Features
-- English and Telugu interface toggle
+- Full English and Telugu page translation
+- Emergency alerts that point to 112 and 108
 - Healthcare-finding guidance
 - Appointment preparation guidance
 - General health-information safety guidance
