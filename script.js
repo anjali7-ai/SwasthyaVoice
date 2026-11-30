@@ -167,7 +167,7 @@ $("voice").addEventListener("click", () => {
 document.getElementById("listenAnswer").addEventListener("click", function () {
     const answer = document.getElementById("answer").innerText;
     const language = document.getElementById("language").value;
-
+alert("Selected language: " + language);
     if (!answer.trim()) {
         alert("Please ask a question first!");
         return;
