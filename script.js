@@ -124,6 +124,7 @@ const ui = {
   }
 };
 
+
 function applyLanguage() {
   const t = ui[lang];
   document.documentElement.lang = lang;
