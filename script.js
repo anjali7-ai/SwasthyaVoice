@@ -163,26 +163,66 @@ $("voice").addEventListener("click", () => {
 
   recognition.start();
 });
-// Listen to the displayed answer
-document.getElementById("listenAnswer").addEventListener("click", function () {
-    const answer = document.getElementById("answer").innerText;
-    const language = document.getElementById("language").value;
-alert("Selected language: " + language);
-  
-    if (!answer.trim()) {
-        alert("Please ask a question first!");
-        return;
-    }
+// ENGLISH AND TELUGU TEXT-TO-SPEECH
 
-    window.speechSynthesis.cancel();
+const listenButton = document.getElementById("listenAnswer");
 
-    const speech = new SpeechSynthesisUtterance(answer);
+if (listenButton) {
+    listenButton.addEventListener("click", function () {
 
-    speech.lang = language.toLowerCase().includes("te")
-        ? "te-IN"
-        : "en-IN";
+        const answer = document.getElementById("answer").innerText;
+        const language = document.getElementById("language").value;
 
-    speech.rate = 0.9;
+        if (!answer.trim()) {
+            alert("Please ask a question first!");
+            return;
+        }
 
-    window.speechSynthesis.speak(speech);
-});
+        if (!("speechSynthesis" in window)) {
+            alert("Your browser does not support text-to-speech.");
+            return;
+        }
+
+        const isTelugu =
+            language.toLowerCase().includes("te") ||
+            language.includes("తెలుగు");
+
+        const speech = new SpeechSynthesisUtterance(answer);
+
+        speech.lang = isTelugu ? "te-IN" : "en-IN";
+        speech.rate = 0.9;
+        speech.pitch = 1;
+
+        function speakAnswer() {
+            const voices = window.speechSynthesis.getVoices();
+
+            const selectedVoice = voices.find(voice =>
+                voice.lang.toLowerCase().startsWith(isTelugu ? "te" : "en")
+            );
+
+            if (isTelugu && !selectedVoice) {
+                alert("Telugu voice is not available in your browser.");
+                return;
+            }
+
+            if (selectedVoice) {
+                speech.voice = selectedVoice;
+            }
+
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(speech);
+        }
+
+        const voices = window.speechSynthesis.getVoices();
+
+        if (voices.length > 0) {
+            speakAnswer();
+        } else {
+            window.speechSynthesis.addEventListener(
+                "voiceschanged",
+                speakAnswer,
+                { once: true }
+            );
+        }
+    });
+                                  }
