@@ -163,3 +163,25 @@ $("voice").addEventListener("click", () => {
 
   recognition.start();
 });
+// Listen to the displayed answer
+document.getElementById("listenAnswer").addEventListener("click", function () {
+    const answer = document.getElementById("answer").innerText;
+    const language = document.getElementById("language").value;
+
+    if (!answer.trim()) {
+        alert("Please ask a question first!");
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(answer);
+
+    speech.lang = language.toLowerCase().includes("te")
+        ? "te-IN"
+        : "en-IN";
+
+    speech.rate = 0.9;
+
+    window.speechSynthesis.speak(speech);
+});
