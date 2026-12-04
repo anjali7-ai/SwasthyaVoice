@@ -1,10 +1,137 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SwasthyaVoice</title><link rel="stylesheet" href="style.css"></head><body>
-<header><h2>💙 SwasthyaVoice</h2><p>Healthcare access through your voice</p><select id="language"><option value="en">English</option><option value="te">తెలుగు</option></select></header>
-<main><section class="hero"><h1 id="heading">How can we help you today?</h1><p id="intro">Find healthcare services and understand your next steps.</p><textarea id="question" placeholder="Type your question here..."></textarea><div><button id="ask">Get guidance</button><button id="voice">🎙 Speak</button></div><p id="status">Voice input depends on browser support and microphone permission.</p><div id="answer">Your guidance will appear here.</div></section>
-<button id="listenAnswer">🔊 Listen to Answer</button>
-  <h2>Explore services</h2><section class="cards">
-<article><h3>🏥 Finding healthcare</h3><p>Learn how to locate hospitals and clinics using trusted directories.</p><button data-topic="hospital">Learn more</button></article>
-<article><h3>📅 Appointments</h3><p>Prepare questions before contacting a healthcare facility.</p><button data-topic="appointment">Learn more</button></article>
-<article><h3>❤️ Health information</h3><p>Find reliable public-health information and know when to ask a professional.</p><button data-topic="health">Learn more</button></article>
-<article><h3>🌐 Language support</h3><p>Switch between English and Telugu.</p><button data-topic="language">Learn more</button></article></section>
-<aside><b>Safety notice:</b> This is an educational prototype. It does not diagnose, prescribe, book appointments, or replace a qualified healthcare professional. For emergencies, contact local emergency services.</aside></main><footer>Independent student project prototype · SwasthyaVoice</footer><script src="script.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#087f8c">
+  <meta name="description" content="SwasthyaVoice makes healthcare information more accessible through Telugu and English voice support.">
+  <title>SwasthyaVoice Pro | Healthcare for Everyone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <div>
+    <h2>💙 SwasthyaVoice</h2>
+    <p>Healthcare access for everyone</p>
+  </div>
+
+  <select id="language" aria-label="Choose language">
+    <option value="en">English</option>
+    <option value="te">తెలుగు</option>
+  </select>
+</header>
+
+<main>
+
+  <section class="hero">
+    <p>✦ YOUR HEALTHCARE COMPANION</p>
+
+    <h1 id="heading">Healthcare, made easier for everyone.</h1>
+
+    <p id="intro">
+      Ask questions, explore health information and discover
+      your next steps — in English or Telugu.
+    </p>
+
+    <textarea
+      id="question"
+      placeholder="Tell us what you would like help with..."
+      aria-label="Your healthcare question"
+    ></textarea>
+
+    <div>
+      <button id="ask">✦ Get Guidance</button>
+      <button id="voice">🎙 Speak to Assistant</button>
+    </div>
+
+    <p id="status" aria-live="polite">
+      Your voice assistant is ready. Choose a language to begin.
+    </p>
+
+    <div id="answer" aria-live="polite">
+      <strong>Your guidance will appear here.</strong>
+      <p>Ask a general health question to get started.</p>
+    </div>
+
+    <button id="listenAnswer">🔊 Listen to Answer</button>
+  </section>
+
+  <section>
+    <h2>Explore SwasthyaVoice</h2>
+    <p>Simple information to help you take informed next steps.</p>
+
+    <div class="cards">
+
+      <article>
+        <h3>🏥 Healthcare Access</h3>
+        <p>
+          Learn how to find hospitals, clinics and trusted
+          healthcare directories.
+        </p>
+        <button data-topic="hospital">Explore</button>
+      </article>
+
+      <article>
+        <h3>📅 Appointment Support</h3>
+        <p>
+          Understand how to prepare questions before
+          contacting a healthcare facility.
+        </p>
+        <button data-topic="appointment">Explore</button>
+      </article>
+
+      <article>
+        <h3>❤️ Health Education</h3>
+        <p>
+          Understand common health topics through
+          simple and accessible information.
+        </p>
+        <button data-topic="health">Explore</button>
+      </article>
+
+      <article>
+        <h3>🌐 Telugu & English</h3>
+        <p>
+          Explore healthcare information in your
+          preferred language.
+        </p>
+        <button data-topic="language">Explore</button>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Healthcare without language barriers</h2>
+    <p>
+      Our goal is to make general healthcare information
+      easier to understand through accessible language
+      and voice-based interaction.
+    </p>
+  </section>
+
+  <aside>
+    <strong>🛡️ Your health matters.</strong>
+    <p>
+      SwasthyaVoice is an educational prototype. It does not
+      diagnose conditions, prescribe treatments or replace
+      qualified healthcare professionals. For urgent medical
+      situations, contact local emergency services.
+    </p>
+  </aside>
+
+</main>
+
+<footer>
+  <h3>💙 SwasthyaVoice Pro</h3>
+  <p>Making healthcare information more accessible.</p>
+  <p>Independent student project · 2026</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
